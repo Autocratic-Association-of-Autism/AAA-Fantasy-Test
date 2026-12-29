@@ -6,7 +6,7 @@ layout: null
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Membership Application | AAA Fantasy</title>
+<title>Rookie Combine | AAA Fantasy</title>
 <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
 <style>
 .admissions{max-width:900px}.admissions header{padding-bottom:12px}.admissions .subtitle{line-height:1.5}
@@ -32,30 +32,30 @@ layout: null
 <body>
 {% include site_nav.html %}
 <main class="container admissions">
-<header><div class="label">Office of Admissions · Prospective ownership</div>
-<h1>Membership Application</h1>
-<p class="subtitle">Think you belong in AAA? Make your case. A sentence is fine. A better sentence is better. Answer in your own voice.</p>
+<header><div class="label">AAA Scouting Department · Rookie recruitment</div>
+<h1>AAA Rookie Combine</h1>
+<p class="subtitle">Think you deserve a roster spot? Declare for the AAA Rookie Combine. A sentence is fine. A better sentence is better. Answer in your own voice.</p>
 </header>
 <div class="card admission-notice">
-<strong>Before you apply</strong>
-<p>Review the <a href="{{ '/rules.html' | relative_url }}">league rules</a>. Applying does not guarantee a vacancy or invitation. Friendly trash talk is welcome. Leave out private or sensitive information. To be eligible, you must personally know at least one current AAA member. The league will confirm the connection during review. No screenshots or private records are required.</p>
+<strong>Draft eligibility</strong>
+<p>Review the <a href="{{ '/rules.html' | relative_url }}">league rules</a>. The Combine is the first step toward joining the AAA rookie class. Prospects may be invited to Rookie Camp to get to know the league before a final roster decision. Applying does not guarantee a draft selection or roster spot. Participation is voluntary. Friendly trash talk is welcome. Leave out private or sensitive information. To be eligible, you must personally know at least one current AAA member. The league will confirm the connection during review. No screenshots or private records are required.</p>
 <p id="admission-mode">Preview only. Do not enter real personal information. Applications are not currently being collected.</p>
 </div>
 <form class="admission-form" id="admission-form" method="post" data-endpoint="{{ site.admissions_form_endpoint | default: '' | escape }}">
-<input type="hidden" name="_subject" value="AAA membership application">
-<input type="hidden" name="form_type" value="aaa_membership_application_v6">
-<fieldset><legend>Applicant information</legend>
+<input type="hidden" name="_subject" value="AAA Rookie Combine application">
+<input type="hidden" name="form_type" value="aaa_membership_application_v7">
+<fieldset><legend>Prospect profile</legend>
 <div class="pair">
 <label>Full name *<input name="name" autocomplete="name" maxlength="100" required></label>
 <label>Email address *<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
 </div>
 <div class="pair">
 <label>Favorite NFL team<input name="nfl_team" maxlength="100"></label>
-<label>Which current AAA member(s) do you know? *<input name="referral" maxlength="200" required pattern=".*\S.*"></label>
+<label>Which AAA veteran(s) do you know? *<input name="referral" maxlength="200" required pattern=".*\S.*"></label>
 </div>
 <label>How do you know them? *<textarea name="member_connection" maxlength="1200" rows="3" required></textarea></label>
 </fieldset>
-<fieldset><legend>The application</legend>
+<fieldset><legend>The Combine</legend>
 <label><span class="note">Question 1</span><br>What does a good Saturday look like to you? *<textarea name="free_time" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 2</span><br>What is a hill you are willing to die on? *<textarea name="hill_to_die_on" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 3</span><br>What is something you would immediately send to the group chat? *<textarea name="group_chat" maxlength="1200" rows="3" required></textarea></label>
@@ -67,12 +67,12 @@ layout: null
 <label><span class="note">Question 9</span><br>What is the dumbest thing you have ever been confidently wrong about? *<textarea name="wrong" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 10</span><br>What should the punishment for last place be? *<textarea name="punishment" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 11</span><br>What is your excuse going to be when you lose to us? *<textarea name="losing" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 12</span><br>Why should we pick you over the other applicants? Feel free to make your case at their expense. *<textarea name="competition" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 12</span><br>Why should we draft you over the other prospects? Feel free to make your case at their expense. *<textarea name="competition" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 13</span><br>What is the most ridiculous thing you have done for a friend? *<textarea name="friendship" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 14</span><br>When does a joke stop being funny? *<textarea name="line" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 15</span><br>What else should we know about you? *<textarea name="closing" maxlength="1200" rows="3" required></textarea></label>
 </fieldset>
-<fieldset><legend>Membership acknowledgments</legend>
+<fieldset><legend>League commitments</legend>
 <p class="note">These are membership conditions, not examination questions. The league will communicate the actual dues, dates and current punishment before admission.</p>
 <label class="agree"><input type="checkbox" name="commit_dues" value="yes" required><span>I will pay agreed league dues on time and participate in the draft or arrange an approved alternative.</span></label>
 <label class="agree"><input type="checkbox" name="commit_roster" value="yes" required><span>I will maintain a competitive roster throughout the season, even if eliminated, and will not collude or intentionally abandon my team.</span></label>
@@ -86,7 +86,7 @@ layout: null
 <p id="admission-status" role="status" aria-live="polite"></p>
 <noscript><p>JavaScript is required to use this application. Nothing has been submitted.</p></noscript>
 </form>
-<footer>AAA Office of Admissions · Submission is not acceptance. No membership decision is automated.</footer>
+<footer>AAA Scouting Department · Declaring for the Combine does not guarantee a roster spot. No membership decision is automated.</footer>
 </main>
 <script>
 (function(){
@@ -96,7 +96,7 @@ layout: null
  const mode=document.getElementById('admission-mode');
  const endpoint=form.dataset.endpoint.trim();
  const live=/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint);
- const defaultText=live?'Submit application':'Validate preview (no submission)';
+ const defaultText=live?'Declare for the Combine':'Validate preview (no submission)';
  if(live){mode.textContent='Applications are sent through Formspree to the designated admissions inbox for private league review. No application is published automatically.';}
  button.textContent=defaultText;button.disabled=false;
  form.addEventListener('submit',async function(event){
@@ -107,7 +107,7 @@ layout: null
    try{
      const response=await fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
      if(!response.ok)throw new Error('Submission rejected');
-     form.reset();status.textContent='APPLICATION RECEIVED. Your case is now in the hands of the admissions office. Submission does not guarantee an invitation.';
+     form.reset();status.textContent='DECLARATION RECEIVED. Your application is now in the hands of the AAA Scouting Department. A roster spot is not guaranteed.';
    }catch(error){status.textContent='Your application could not be delivered. Your answers have been kept on this page. Please try again.';}
    finally{button.disabled=false;button.textContent=defaultText;}
  });

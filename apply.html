@@ -38,12 +38,12 @@ layout: null
 </header>
 <div class="card admission-notice">
 <strong>Before you apply</strong>
-<p>Review the <a href="{{ '/rules.html' | relative_url }}">league rules</a>. Applying does not guarantee a vacancy or invitation. Friendly trash talk is welcome. Leave out private or sensitive information. If you do not know any current members, skip that question. No screenshots or private records are required.</p>
+<p>Review the <a href="{{ '/rules.html' | relative_url }}">league rules</a>. Applying does not guarantee a vacancy or invitation. Friendly trash talk is welcome. Leave out private or sensitive information. To be eligible, you must personally know at least one current AAA member. The league will confirm the connection during review. No screenshots or private records are required.</p>
 <p id="admission-mode">Preview only. Do not enter real personal information. Applications are not currently being collected.</p>
 </div>
 <form class="admission-form" id="admission-form" method="post" data-endpoint="{{ site.admissions_form_endpoint | default: '' | escape }}">
 <input type="hidden" name="_subject" value="AAA membership application">
-<input type="hidden" name="form_type" value="aaa_membership_application_v5">
+<input type="hidden" name="form_type" value="aaa_membership_application_v6">
 <fieldset><legend>Applicant information</legend>
 <div class="pair">
 <label>Full name *<input name="name" autocomplete="name" maxlength="100" required></label>
@@ -51,8 +51,9 @@ layout: null
 </div>
 <div class="pair">
 <label>Favorite NFL team<input name="nfl_team" maxlength="100"></label>
-<label>Current AAA member who referred you, if any<input name="referral" maxlength="120"></label>
+<label>Which current AAA member(s) do you know? *<input name="referral" maxlength="200" required pattern=".*\S.*"></label>
 </div>
+<label>How do you know them? *<textarea name="member_connection" maxlength="1200" rows="3" required></textarea></label>
 </fieldset>
 <fieldset><legend>The application</legend>
 <label><span class="note">Question 1</span><br>What does a good Saturday look like to you? *<textarea name="free_time" maxlength="1200" rows="3" required></textarea></label>
@@ -60,7 +61,7 @@ layout: null
 <label><span class="note">Question 3</span><br>What is something you would immediately send to the group chat? *<textarea name="group_chat" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 4</span><br>What is something that will never stop being funny to you? *<textarea name="funny" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 5</span><br>What would your friends say is your most roastable quality? *<textarea name="self_roast" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 6</span><br>Of the people you know in AAA, who deserves to be taken down a peg? Why? <textarea name="league_roast" maxlength="1200" rows="3" ></textarea></label>
+<label><span class="note">Question 6</span><br>Of the people you know in AAA, who deserves to be taken down a peg? Why? *<textarea name="league_roast" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 7</span><br>If you were in charge of the next AAA get-together, what would we be doing? *<textarea name="event" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 8</span><br>What is the fastest way for someone to get on your nerves? *<textarea name="pet_peeve" maxlength="1200" rows="3" required></textarea></label>
 <label><span class="note">Question 9</span><br>What is the dumbest thing you have ever been confidently wrong about? *<textarea name="wrong" maxlength="1200" rows="3" required></textarea></label>

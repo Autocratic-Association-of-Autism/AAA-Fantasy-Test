@@ -34,16 +34,16 @@ layout: null
 <main class="container admissions">
 <header><div class="label">Office of Admissions · Prospective ownership</div>
 <h1>Membership Application</h1>
-<p class="subtitle">The Autocratic Association of Autism is accepting expressions of interest from prospective franchise owners. Competence is preferred. Accountability is mandatory. An impressive explanation for your inevitable failures is strongly encouraged.</p>
+<p class="subtitle">The Autocratic Association of Autism is accepting expressions of interest from prospective franchise owners. We are a year-round social institution that happens to operate a fantasy football league. This application is an opportunity to show us who you are, not just how you manage a roster. Answer as yourself; we are not looking for a polished job interview.</p>
 </header>
 <div class="card admission-notice">
 <strong>Before you apply</strong>
-<p>AAA expects active roster management, competitive integrity, participation in league business, and compliance with league punishments. Review the <a href="{{ '/rules.html' | relative_url }}">league rules</a>. Applying does not guarantee a vacancy, an invitation, or a favorable reception from the ownership group.</p>
+<p>AAA expects active roster management, competitive integrity, participation in league business, and compliance with league punishments. Our members also spend time together in GroupMe and at in-person gatherings. Specific, candid answers are more useful than perfect ones. Review the <a href="{{ '/rules.html' | relative_url }}">league rules</a>. Applying does not guarantee a vacancy, an invitation, or a favorable reception from the ownership group.</p>
 <p id="admission-mode">Preview only. Do not enter real personal information. Applications are not currently being collected.</p>
 </div>
 <form class="admission-form" id="admission-form" method="post" data-endpoint="{{ site.admissions_form_endpoint | default: '' | escape }}">
 <input type="hidden" name="_subject" value="AAA membership application">
-<input type="hidden" name="form_type" value="aaa_membership_application">
+<input type="hidden" name="form_type" value="aaa_membership_application_v2">
 <fieldset><legend>01 · Applicant information</legend>
 <div class="pair">
 <label>Full name *<input name="name" autocomplete="name" maxlength="100" required></label>
@@ -54,28 +54,40 @@ layout: null
 <label>Fantasy football experience *<select name="experience" required><option value="">Select one</option><option>None</option><option>1–2 seasons</option><option>3–5 seasons</option><option>6–10 seasons</option><option>More than 10 seasons</option></select></label>
 </div>
 <label>Current AAA member who referred you, if any<input name="referral" maxlength="120"></label>
-<label>Why do you want to join AAA? *<textarea name="motivation" maxlength="1500" required></textarea></label>
+<label>What are you looking for in this league that you don't get from an ordinary fantasy league? *<textarea name="motivation" maxlength="1500" required></textarea></label>
 </fieldset>
-<fieldset><legend>02 · Football competency</legend>
-<label>Explain your draft strategy. *<small>What positions do you prioritize, and what would make you change your plan?</small><textarea name="draft_strategy" maxlength="1500" required></textarea></label>
-<label>Describe the worst trade you have ever made. *<small>Were you the victim or the perpetrator? If you have never traded, describe a trade you would reject.</small><textarea name="trade_history" maxlength="1500" required></textarea></label>
+<fieldset><legend>02 · Social obligations &amp; extracurricular activities</legend>
+<label>You join the league GroupMe in August. What would we realistically see from you in a normal week? *<select name="groupme_participation" required><option value="">Select one</option><option>Starting conversations and contributing most days</option><option>Replying and sending things several times a week</option><option>Mostly active during games, trades and league events</option><option>Reading regularly but rarely posting</option><option>Checking in occasionally for league business</option></select></label>
+<label>It's Tuesday in March. There is no fantasy football to discuss. What, if anything, are you sending to the group chat? *<textarea name="offseason_chat" maxlength="1500" required></textarea></label>
+<label>How often could you realistically attend in-person league activities in the Triangle area (Raleigh/Durham)? *<select name="event_availability" required><option value="">Select one</option><option>Most events, with reasonable notice</option><option>Several events a year</option><option>A couple of major events a year</option><option>Occasionally, depending on timing or travel</option><option>Unlikely to attend in person</option></select></label>
+<label>The league is planning a Saturday get-together. What kind of activity would actually make you want to show up? What would you suggest organizing yourself? *<textarea name="event_preferences" maxlength="1500" required></textarea></label>
+<label>What role do you tend to play in an established friend group? Give an example from real life. *<textarea name="social_role" maxlength="1500" required></textarea></label>
+</fieldset>
+<fieldset><legend>03 · Sense of humor &amp; public humiliation</legend>
+<label>What makes you laugh? Give us an actual example: a joke, meme description, comedian, running bit, or story. *<textarea name="humor_example" maxlength="1500" required></textarea></label>
+<label>You lose by 50 points after spending all week talking trash. Someone posts a fake AAA Insider article calling your team a national embarrassment. Write your actual GroupMe response. *<textarea name="roast_response" maxlength="1500" required></textarea></label>
+<label>Another owner announces that this is finally his year after finishing near the bottom three years in a row. Write the message you would send back. *<textarea name="roast_delivery" maxlength="1500" required></textarea></label>
+<label>What is something about yourself that your friends regularly make fun of? How do you usually respond? *<small>Keep it light; no sensitive personal details are needed.</small><textarea name="self_deprecation" maxlength="1500" required></textarea></label>
+<label>What kind of humor or behavior stops being funny to you? How would you let the group know if a joke crossed that line? *<textarea name="humor_boundaries" maxlength="1500" required></textarea></label>
+</fieldset>
+<fieldset><legend>04 · Judgment, trust &amp; league diplomacy</legend>
+<label>Two owners have been arguing in GroupMe for an hour over a disputed trade. Everyone else is tired of it. One of them tags you and asks whose side you're on. What do you do? *<textarea name="conflict_response" maxlength="1500" required></textarea></label>
+<label>You make a joke in the chat. Most people laugh, but another owner privately tells you it bothered them. What happens next? *<textarea name="feedback_response" maxlength="1500" required></textarea></label>
+<label>A funny exchange happens in the private GroupMe. A friend outside AAA wants you to send them the screenshots. How do you handle it? *<textarea name="privacy_judgment" maxlength="1500" required></textarea></label>
+<label>Describe a disagreement with a friend or group that you handled well or poorly. What did you do afterward? *<small>Do not identify anyone or share sensitive details.</small><textarea name="past_disagreement" maxlength="1500" required></textarea></label>
+</fieldset>
+<fieldset><legend>05 · Minimum football competency</legend>
 <label>You are 2–8 and effectively eliminated from playoff contention. How do you manage your team for the rest of the season? *<textarea name="eliminated_strategy" maxlength="1500" required></textarea></label>
-<label>A breakout player is available on waivers. What do you consider before making a claim? *<textarea name="waiver_strategy" maxlength="1500" required></textarea></label>
+<label>Describe the worst fantasy trade or roster decision you have ever made. If you are new to fantasy football, describe a sports opinion you got spectacularly wrong. *<textarea name="trade_history" maxlength="1500" required></textarea></label>
 </fieldset>
-<fieldset><legend>03 · League culture</legend>
-<label>How active would you be in the league GroupMe? *<select name="groupme_participation" required><option value="">Select one</option><option>Daily participant</option><option>Regular participant</option><option>Mostly during games and league business</option><option>Occasional participant</option></select></label>
-<label>A league member offers you an insulting trade. Write your response. *<textarea name="trade_response" maxlength="1500" required></textarea></label>
-<label>What would the existing owners find most irritating about you? *<textarea name="irritating_quality" maxlength="1500" required></textarea></label>
-</fieldset>
-<fieldset><legend>04 · Commitment and accountability</legend>
-<p class="note">Each acknowledgment is required. The league will communicate the actual dues, dates and current punishment before admission.</p>
+<fieldset><legend>06 · Commitment &amp; closing argument</legend>
+<p class="note">Each commitment is required. The league will communicate the actual dues, dates and current punishment before admission.</p>
 <label class="agree"><input type="checkbox" name="commit_dues" value="yes" required><span>I will pay agreed league dues on time and participate in the draft or arrange an approved alternative.</span></label>
 <label class="agree"><input type="checkbox" name="commit_roster" value="yes" required><span>I will maintain a competitive roster throughout the season, even if eliminated, and will not collude or intentionally abandon my team.</span></label>
 <label class="agree"><input type="checkbox" name="commit_punishments" value="yes" required><span>I accept the league's rules and agree to fulfill applicable punishments, including the annual last-place punishment and the team-name/profile-picture tradition following a defeat by more than 35 points, subject to reasonable safety and accessibility accommodations.</span></label>
 <label class="agree"><input type="checkbox" name="commit_communication" value="yes" required><span>I will respond to league business and participate in required decisions and events as reasonably arranged.</span></label>
-</fieldset>
-<fieldset><legend>05 · Closing argument</legend>
-<label>Why should AAA choose you over someone who actually knows football? *<textarea name="closing_argument" maxlength="2000" required></textarea></label>
+<label>What is the strongest argument against admitting you into AAA? *<textarea name="case_against" maxlength="1500" required></textarea></label>
+<label>Give us your closing argument for admission. *<small>Imagine the owners are reading this aloud at a league meeting.</small><textarea name="closing_argument" maxlength="2000" required></textarea></label>
 <label>Anything else the ownership group should know?<textarea name="additional_information" maxlength="1500"></textarea></label>
 <label class="agree"><input type="checkbox" name="review_consent" value="yes" required><span>I agree that my application may be processed by the designated form service and shared privately with league decision-makers for membership review and follow-up.</span></label>
 <label class="agree"><input type="checkbox" name="publication_permission" value="yes"><span>Optional: AAA Insider may contact me to request permission to quote my application. This is not permission to publish it.</span></label>

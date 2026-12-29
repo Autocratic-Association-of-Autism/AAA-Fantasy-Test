@@ -34,7 +34,7 @@ layout: null
 <main class="container admissions">
 <header><div class="label">Office of Admissions · Prospective ownership</div>
 <h1>Membership Application</h1>
-<p class="subtitle">The Autocratic Association of Autism invites prospective franchise owners to complete the following examination. There is no answer key. Short answers, long answers and “I wouldn't respond” are all acceptable. Write the way you normally would.</p>
+<p class="subtitle">The Autocratic Association of Autism invites prospective franchise owners to complete the following examination. There is no answer key. Each prompt gives you a specific task. Follow the directions, use your own voice, and put some thought into your answers. A few good sentences are usually enough.</p>
 </header>
 <div class="card admission-notice">
 <strong>Before you apply</strong>
@@ -43,7 +43,7 @@ layout: null
 </div>
 <form class="admission-form" id="admission-form" method="post" data-endpoint="{{ site.admissions_form_endpoint | default: '' | escape }}">
 <input type="hidden" name="_subject" value="AAA membership application">
-<input type="hidden" name="form_type" value="aaa_membership_application_v3">
+<input type="hidden" name="form_type" value="aaa_membership_application_v4">
 <fieldset><legend>Applicant information</legend>
 <div class="pair">
 <label>Full name *<input name="name" autocomplete="name" maxlength="100" required></label>
@@ -55,27 +55,27 @@ layout: null
 </div>
 </fieldset>
 <fieldset><legend>Part I</legend>
-<label>What's the last thing you sent a friend that had absolutely no practical purpose? Recreate it or describe it. *<textarea name="last_text" maxlength="1200" rows="3" required></textarea></label>
-<label>It's Thursday afternoon. Your Saturday just unexpectedly opened up. Walk us through what happens between now and Sunday morning. *<textarea name="free_saturday" maxlength="1200" rows="3" required></textarea></label>
-<label>What is a completely inconsequential opinion you would defend for an unreasonable amount of time? Make your case. *<textarea name="terrible_opinion" maxlength="1200" rows="3" required></textarea></label>
-<label>It's 11:47 p.m. on a Wednesday. Someone in GroupMe sends: “Just spent $63 on Taco Bell. Not sure what happened.” What, if anything, do you send back? *<textarea name="chat_reply" maxlength="1200" rows="3" required></textarea></label>
-<label>Tell us about a time you became the subject of a running joke among your friends. How did it start, and where did it end up? *<textarea name="personal_story" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 1</span><br>Think of the last meme, ridiculous observation, or unnecessary message you sent a friend. Recreate it here and give us one sentence of context. *<textarea name="last_text" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 2</span><br>You have $60, a free Saturday in the Raleigh–Durham area, and four friends with no plans. Put together your ideal afternoon and evening. Include where you go, what you do, and how you spend the money. *<textarea name="free_saturday" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 3</span><br>Pick a hill to die on: food, sports, movies, music, or some other completely insignificant subject. Write a three-sentence argument defending your position as though it were a matter of national importance. *<textarea name="terrible_opinion" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 4</span><br>At 11:47 p.m., someone in GroupMe sends: “Just spent $63 at Taco Bell. Not sure what happened.” Write the exact message you would send back. If you would leave it alone, say why. *<textarea name="chat_reply" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 5</span><br>Every friend group has stories that get retold for years. Tell us one involving you that your friends still bring up. Give it a title and tell the short version. *<textarea name="personal_story" maxlength="1200" rows="3" required></textarea></label>
 </fieldset>
 <fieldset><legend>Part II</legend>
-<label>Six people have been talking about getting together for a month. The chat currently reads: “We need to do something soon.” “Facts.” “I'm down.” It's now your turn to respond. What do you send, if anything? *<textarea name="group_plan" maxlength="1200" rows="3" required></textarea></label>
-<label>Tell us about the last get-together with friends that you remember particularly well. How did it come about, and what happened? *<textarea name="recent_event" maxlength="1200" rows="3" required></textarea></label>
-<label>You spent all week guaranteeing victory and then lost by 50 points. AAA Insider runs the headline: “Local Man Discovers Fantasy Football Is Not for Everyone.” You get one public statement. Write it. *<textarea name="headline" maxlength="1200" rows="3" required></textarea></label>
-<label>A friend texts the group: “I'm officially done with football. Not watching another game.” Twenty minutes later, they send a screenshot of a six-leg parlay. Respond to the thread, if you would. *<textarea name="friend_take" maxlength="1200" rows="3" required></textarea></label>
-<label>You arrive at a cookout where you know one person. That person disappears to help with the grill. What happens over the next thirty minutes? *<textarea name="unfamiliar_group" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 6</span><br>The group chat has been saying “We need to do something soon” for a month. The only agreed details are that everyone is free next Saturday and nobody wants to spend more than $50. Write your next message in the chat. *<textarea name="group_plan" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 7</span><br>Think about the last time you got together with friends outside of a major holiday or formal occasion. Describe what you did, whose idea it was, and what part you played in making it happen. *<textarea name="recent_event" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 8</span><br>After guaranteeing victory all week, you lose by 50 points. AAA Insider publishes the headline “Local Man Discovers Fantasy Football Is Not for Everyone.” Write a two- or three-sentence official statement from your franchise. *<textarea name="headline" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 9</span><br>A friend announces, “I'm officially done with football. Not watching another game.” Twenty minutes later, they post a screenshot of a six-leg parlay. Write a one-line reply to the screenshot. *<textarea name="friend_take" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 10</span><br>You arrive at a cookout knowing only the host, who immediately gets called away. Three strangers nearby are arguing about the best fast-food restaurant. Write your opening line, or describe what you would do instead. *<textarea name="unfamiliar_group" maxlength="1200" rows="3" required></textarea></label>
 </fieldset>
 <fieldset><legend>Part III</legend>
-<label>Someone in GroupMe responds to one of your messages with “Dude. What the hell?” and nothing else. You can't tell whether they're laughing or actually pissed off. What do you send next, if anything? *<textarea name="ambiguous_reply" maxlength="1200" rows="3" required></textarea></label>
-<label>Tell us about something you were confidently wrong about. What happened when you figured it out? *<textarea name="change_mind" maxlength="1200" rows="3" required></textarea></label>
-<label>A friend sends a joke to your group chat. Nobody responds. Ten minutes later they text you privately: “That one didn't land, huh?” What do you send back? *<textarea name="awkward_message" maxlength="1200" rows="3" required></textarea></label>
-<label>You're telling a story from a recent night out to someone who wasn't there. Halfway through, you realize the best part involves something another person probably wouldn't want repeated. Finish the story however you would. *<textarea name="private_story" maxlength="1200" rows="3" required></textarea></label>
-<label>You and four friends have plans for Saturday. On Friday night two people cancel, one wants to postpone, and the remaining person says they're still going. What happens next? *<textarea name="cancelled_plan" maxlength="1200" rows="3" required></textarea></label>
-<label>You're 2–8 in fantasy football, your opponent needs a win to make the playoffs, and your starting running back is ruled out Sunday morning. Walk us through your Sunday. *<textarea name="rivalry" maxlength="1200" rows="3" required></textarea></label>
-<label>If your closest friends were asked to write the official warning label that comes with admitting you into AAA, what would it say? *<textarea name="closing" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 11</span><br>You post a joke in GroupMe and receive one reply: “Dude. What the hell?” You cannot tell whether the person is laughing or annoyed. Write your next message and say whether you would send it to the group or privately. *<textarea name="ambiguous_reply" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 12</span><br>Write a brief public retraction of a real opinion or prediction you once made that turned out to be wrong. Include your original claim, what actually happened, and your official response. *<textarea name="change_mind" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 13</span><br>A friend posts a joke to the group chat. Nobody responds. Ten minutes later they text you privately: “That one didn't land, huh?” Write the exact text you would send back. *<textarea name="awkward_message" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 14</span><br>A friend outside the league asks, “What's the funniest thing that happened at your last league hangout?” Imagine the funniest moment was an embarrassing story another owner told only the people there. Write the answer you would give your friend. *<textarea name="private_story" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 15</span><br>Five people are supposed to meet Saturday at 6 p.m. On Friday night, two cancel, one suggests rescheduling, and the fourth says they're still going. Write your reply to the group, including what you personally plan to do. *<textarea name="cancelled_plan" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 16</span><br>It's Sunday at 12:45 p.m. Your fantasy team is 2–8, your opponent needs a win to make the playoffs, and your starting running back has just been ruled out. Your bench has one healthy replacement. Describe your next move and write a message you might send your opponent. *<textarea name="rivalry" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 17</span><br>Your friends have been ordered to produce a warning label that must accompany your AAA membership. Write the label: give it a title, three warnings, and one recommended operating instruction. *<textarea name="closing" maxlength="1200" rows="3" required></textarea></label>
 </fieldset>
 <fieldset><legend>Membership acknowledgments</legend>
 <p class="note">These are membership conditions, not examination questions. The league will communicate the actual dues, dates and current punishment before admission.</p>

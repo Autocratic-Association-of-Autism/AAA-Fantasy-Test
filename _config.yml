@@ -18,3 +18,7 @@ defaults:
       type: wire
     values:
       layout: wire_story
+
+# Leave empty for preview mode. Set to a dedicated admissions Formspree URL
+# only after confirming its recipient and privacy settings. Never use the tip-line form.
+admissions_form_endpoint: ""

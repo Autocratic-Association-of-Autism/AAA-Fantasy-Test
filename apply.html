@@ -34,16 +34,16 @@ layout: null
 <main class="container admissions">
 <header><div class="label">Office of Admissions · Prospective ownership</div>
 <h1>Membership Application</h1>
-<p class="subtitle">The Autocratic Association of Autism invites prospective franchise owners to complete the following examination. There is no answer key. Each prompt gives you a specific task. Follow the directions, use your own voice, and put some thought into your answers. A few good sentences are usually enough.</p>
+<p class="subtitle">Think you belong in AAA? Make your case. A sentence is fine. A better sentence is better. Answer in your own voice.</p>
 </header>
 <div class="card admission-notice">
 <strong>Before you apply</strong>
-<p>Review the <a href="{{ '/rules.html' | relative_url }}">league rules</a>. Applying does not guarantee a vacancy or invitation. For questions involving real people or conversations, paraphrase and leave out identifying or confidential details. No screenshots or private records are required.</p>
+<p>Review the <a href="{{ '/rules.html' | relative_url }}">league rules</a>. Applying does not guarantee a vacancy or invitation. Friendly trash talk is welcome. Leave out private or sensitive information. If you do not know any current members, skip that question. No screenshots or private records are required.</p>
 <p id="admission-mode">Preview only. Do not enter real personal information. Applications are not currently being collected.</p>
 </div>
 <form class="admission-form" id="admission-form" method="post" data-endpoint="{{ site.admissions_form_endpoint | default: '' | escape }}">
 <input type="hidden" name="_subject" value="AAA membership application">
-<input type="hidden" name="form_type" value="aaa_membership_application_v4">
+<input type="hidden" name="form_type" value="aaa_membership_application_v5">
 <fieldset><legend>Applicant information</legend>
 <div class="pair">
 <label>Full name *<input name="name" autocomplete="name" maxlength="100" required></label>
@@ -54,28 +54,22 @@ layout: null
 <label>Current AAA member who referred you, if any<input name="referral" maxlength="120"></label>
 </div>
 </fieldset>
-<fieldset><legend>Part I</legend>
-<label><span class="note">Question 1</span><br>Think of the last meme, ridiculous observation, or unnecessary message you sent a friend. Recreate it here and give us one sentence of context. *<textarea name="last_text" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 2</span><br>You have $60, a free Saturday in the Raleigh–Durham area, and four friends with no plans. Put together your ideal afternoon and evening. Include where you go, what you do, and how you spend the money. *<textarea name="free_saturday" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 3</span><br>Pick a hill to die on: food, sports, movies, music, or some other completely insignificant subject. Write a three-sentence argument defending your position as though it were a matter of national importance. *<textarea name="terrible_opinion" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 4</span><br>At 11:47 p.m., someone in GroupMe sends: “Just spent $63 at Taco Bell. Not sure what happened.” Write the exact message you would send back. If you would leave it alone, say why. *<textarea name="chat_reply" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 5</span><br>Every friend group has stories that get retold for years. Tell us one involving you that your friends still bring up. Give it a title and tell the short version. *<textarea name="personal_story" maxlength="1200" rows="3" required></textarea></label>
-</fieldset>
-<fieldset><legend>Part II</legend>
-<label><span class="note">Question 6</span><br>The group chat has been saying “We need to do something soon” for a month. The only agreed details are that everyone is free next Saturday and nobody wants to spend more than $50. Write your next message in the chat. *<textarea name="group_plan" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 7</span><br>Think about the last time you got together with friends outside of a major holiday or formal occasion. Describe what you did, whose idea it was, and what part you played in making it happen. *<textarea name="recent_event" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 8</span><br>After guaranteeing victory all week, you lose by 50 points. AAA Insider publishes the headline “Local Man Discovers Fantasy Football Is Not for Everyone.” Write a two- or three-sentence official statement from your franchise. *<textarea name="headline" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 9</span><br>A friend announces, “I'm officially done with football. Not watching another game.” Twenty minutes later, they post a screenshot of a six-leg parlay. Write a one-line reply to the screenshot. *<textarea name="friend_take" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 10</span><br>You arrive at a cookout knowing only the host, who immediately gets called away. Three strangers nearby are arguing about the best fast-food restaurant. Write your opening line, or describe what you would do instead. *<textarea name="unfamiliar_group" maxlength="1200" rows="3" required></textarea></label>
-</fieldset>
-<fieldset><legend>Part III</legend>
-<label><span class="note">Question 11</span><br>You post a joke in GroupMe and receive one reply: “Dude. What the hell?” You cannot tell whether the person is laughing or annoyed. Write your next message and say whether you would send it to the group or privately. *<textarea name="ambiguous_reply" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 12</span><br>Write a brief public retraction of a real opinion or prediction you once made that turned out to be wrong. Include your original claim, what actually happened, and your official response. *<textarea name="change_mind" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 13</span><br>A friend posts a joke to the group chat. Nobody responds. Ten minutes later they text you privately: “That one didn't land, huh?” Write the exact text you would send back. *<textarea name="awkward_message" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 14</span><br>A friend outside the league asks, “What's the funniest thing that happened at your last league hangout?” Imagine the funniest moment was an embarrassing story another owner told only the people there. Write the answer you would give your friend. *<textarea name="private_story" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 15</span><br>Five people are supposed to meet Saturday at 6 p.m. On Friday night, two cancel, one suggests rescheduling, and the fourth says they're still going. Write your reply to the group, including what you personally plan to do. *<textarea name="cancelled_plan" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 16</span><br>It's Sunday at 12:45 p.m. Your fantasy team is 2–8, your opponent needs a win to make the playoffs, and your starting running back has just been ruled out. Your bench has one healthy replacement. Describe your next move and write a message you might send your opponent. *<textarea name="rivalry" maxlength="1200" rows="3" required></textarea></label>
-<label><span class="note">Question 17</span><br>Your friends have been ordered to produce a warning label that must accompany your AAA membership. Write the label: give it a title, three warnings, and one recommended operating instruction. *<textarea name="closing" maxlength="1200" rows="3" required></textarea></label>
+<fieldset><legend>The application</legend>
+<label><span class="note">Question 1</span><br>What does a good Saturday look like to you? *<textarea name="free_time" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 2</span><br>What is a hill you are willing to die on? *<textarea name="hill_to_die_on" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 3</span><br>What is something you would immediately send to the group chat? *<textarea name="group_chat" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 4</span><br>What is something that will never stop being funny to you? *<textarea name="funny" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 5</span><br>What would your friends say is your most roastable quality? *<textarea name="self_roast" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 6</span><br>Of the people you know in AAA, who deserves to be taken down a peg? Why? <textarea name="league_roast" maxlength="1200" rows="3" ></textarea></label>
+<label><span class="note">Question 7</span><br>If you were in charge of the next AAA get-together, what would we be doing? *<textarea name="event" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 8</span><br>What is the fastest way for someone to get on your nerves? *<textarea name="pet_peeve" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 9</span><br>What is the dumbest thing you have ever been confidently wrong about? *<textarea name="wrong" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 10</span><br>What should the punishment for last place be? *<textarea name="punishment" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 11</span><br>What is your excuse going to be when you lose to us? *<textarea name="losing" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 12</span><br>Why should we pick you over the other applicants? Feel free to make your case at their expense. *<textarea name="competition" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 13</span><br>What is the most ridiculous thing you have done for a friend? *<textarea name="friendship" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 14</span><br>When does a joke stop being funny? *<textarea name="line" maxlength="1200" rows="3" required></textarea></label>
+<label><span class="note">Question 15</span><br>What else should we know about you? *<textarea name="closing" maxlength="1200" rows="3" required></textarea></label>
 </fieldset>
 <fieldset><legend>Membership acknowledgments</legend>
 <p class="note">These are membership conditions, not examination questions. The league will communicate the actual dues, dates and current punishment before admission.</p>

@@ -1,0 +1,116 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Membership Application | AAA Fantasy</title>
+<link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+<style>
+.admissions{max-width:900px}.admissions header{padding-bottom:12px}.admissions .subtitle{line-height:1.5}
+.admission-notice{border-left:4px solid var(--accent);margin:20px 0;padding:18px 22px}
+.admission-notice p{margin:8px 0;color:var(--muted);line-height:1.55}
+.admission-form fieldset{min-width:0;margin:20px 0;padding:24px;border:1px solid var(--border);border-radius:18px;background:var(--panel)}
+.admission-form legend{padding:0 10px;font-weight:800;font-size:1.15rem;color:var(--text)}
+.admission-form label{display:block;font-weight:650;margin:16px 0;line-height:1.45}
+.admission-form label small{display:block;color:var(--muted);font-weight:400;margin:4px 0}
+.admission-form input:not([type=checkbox]),.admission-form select,.admission-form textarea{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #475569;border-radius:9px;background:#0b1220;color:var(--text);font:inherit;font-weight:400}
+.admission-form textarea{resize:vertical;min-height:100px}
+.admission-form input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;margin:3px 0 0}
+.admission-form .agree{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.admission-form .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.admission-form .button{border:0;cursor:pointer;font-size:1rem;white-space:normal}
+.admission-form .button:disabled{opacity:.55;cursor:not-allowed}
+.admissions a:not(.button){text-decoration:underline;text-underline-offset:3px}
+.admissions :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#admission-status{margin:16px 0;line-height:1.5;color:var(--text)}
+@media(max-width:600px){.admission-form .pair{grid-template-columns:1fr;gap:0}.admission-form fieldset{padding:16px}.admission-form .button{width:100%}}
+</style>
+</head>
+<body>
+{% include site_nav.html %}
+<main class="container admissions">
+<header><div class="label">Office of Admissions · Prospective ownership</div>
+<h1>Membership Application</h1>
+<p class="subtitle">The Autocratic Association of Autism is accepting expressions of interest from prospective franchise owners. Competence is preferred. Accountability is mandatory. An impressive explanation for your inevitable failures is strongly encouraged.</p>
+</header>
+<div class="card admission-notice">
+<strong>Before you apply</strong>
+<p>AAA expects active roster management, competitive integrity, participation in league business, and compliance with league punishments. Review the <a href="{{ '/rules.html' | relative_url }}">league rules</a>. Applying does not guarantee a vacancy, an invitation, or a favorable reception from the ownership group.</p>
+<p id="admission-mode">Preview only. Do not enter real personal information. Applications are not currently being collected.</p>
+</div>
+<form class="admission-form" id="admission-form" method="post" data-endpoint="{{ site.admissions_form_endpoint | default: '' | escape }}">
+<input type="hidden" name="_subject" value="AAA membership application">
+<input type="hidden" name="form_type" value="aaa_membership_application">
+<fieldset><legend>01 · Applicant information</legend>
+<div class="pair">
+<label>Full name *<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Email address *<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+</div>
+<div class="pair">
+<label>Favorite NFL team *<input name="nfl_team" maxlength="100" required></label>
+<label>Fantasy football experience *<select name="experience" required><option value="">Select one</option><option>None</option><option>1–2 seasons</option><option>3–5 seasons</option><option>6–10 seasons</option><option>More than 10 seasons</option></select></label>
+</div>
+<label>Current AAA member who referred you, if any<input name="referral" maxlength="120"></label>
+<label>Why do you want to join AAA? *<textarea name="motivation" maxlength="1500" required></textarea></label>
+</fieldset>
+<fieldset><legend>02 · Football competency</legend>
+<label>Explain your draft strategy. *<small>What positions do you prioritize, and what would make you change your plan?</small><textarea name="draft_strategy" maxlength="1500" required></textarea></label>
+<label>Describe the worst trade you have ever made. *<small>Were you the victim or the perpetrator? If you have never traded, describe a trade you would reject.</small><textarea name="trade_history" maxlength="1500" required></textarea></label>
+<label>You are 2–8 and effectively eliminated from playoff contention. How do you manage your team for the rest of the season? *<textarea name="eliminated_strategy" maxlength="1500" required></textarea></label>
+<label>A breakout player is available on waivers. What do you consider before making a claim? *<textarea name="waiver_strategy" maxlength="1500" required></textarea></label>
+</fieldset>
+<fieldset><legend>03 · League culture</legend>
+<label>How active would you be in the league GroupMe? *<select name="groupme_participation" required><option value="">Select one</option><option>Daily participant</option><option>Regular participant</option><option>Mostly during games and league business</option><option>Occasional participant</option></select></label>
+<label>A league member offers you an insulting trade. Write your response. *<textarea name="trade_response" maxlength="1500" required></textarea></label>
+<label>What would the existing owners find most irritating about you? *<textarea name="irritating_quality" maxlength="1500" required></textarea></label>
+</fieldset>
+<fieldset><legend>04 · Commitment and accountability</legend>
+<p class="note">Each acknowledgment is required. The league will communicate the actual dues, dates and current punishment before admission.</p>
+<label class="agree"><input type="checkbox" name="commit_dues" value="yes" required><span>I will pay agreed league dues on time and participate in the draft or arrange an approved alternative.</span></label>
+<label class="agree"><input type="checkbox" name="commit_roster" value="yes" required><span>I will maintain a competitive roster throughout the season, even if eliminated, and will not collude or intentionally abandon my team.</span></label>
+<label class="agree"><input type="checkbox" name="commit_punishments" value="yes" required><span>I accept the league's rules and agree to fulfill applicable punishments, including the annual last-place punishment and the team-name/profile-picture tradition following a defeat by more than 35 points, subject to reasonable safety and accessibility accommodations.</span></label>
+<label class="agree"><input type="checkbox" name="commit_communication" value="yes" required><span>I will respond to league business and participate in required decisions and events as reasonably arranged.</span></label>
+</fieldset>
+<fieldset><legend>05 · Closing argument</legend>
+<label>Why should AAA choose you over someone who actually knows football? *<textarea name="closing_argument" maxlength="2000" required></textarea></label>
+<label>Anything else the ownership group should know?<textarea name="additional_information" maxlength="1500"></textarea></label>
+<label class="agree"><input type="checkbox" name="review_consent" value="yes" required><span>I agree that my application may be processed by the designated form service and shared privately with league decision-makers for membership review and follow-up.</span></label>
+<label class="agree"><input type="checkbox" name="publication_permission" value="yes"><span>Optional: AAA Insider may contact me to request permission to quote my application. This is not permission to publish it.</span></label>
+</fieldset>
+<p class="note">* Required. Do not include passwords, financial information, or other sensitive details. Your email is for admissions follow-up, not publication.</p>
+<button type="submit" class="button" id="admission-submit" disabled>Loading application…</button>
+<p id="admission-status" role="status" aria-live="polite"></p>
+<noscript><p>JavaScript is required to use this application. Nothing has been submitted.</p></noscript>
+</form>
+<footer>AAA Office of Admissions · Submission is not acceptance. No membership decision is automated.</footer>
+</main>
+<script>
+(function(){
+ const form=document.getElementById('admission-form');
+ const button=document.getElementById('admission-submit');
+ const status=document.getElementById('admission-status');
+ const mode=document.getElementById('admission-mode');
+ const endpoint=form.dataset.endpoint.trim();
+ const live=/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint);
+ const defaultText=live?'Submit application':'Validate preview (no submission)';
+ if(live){mode.textContent='Applications are sent through Formspree to the designated admissions inbox for private league review. No application is published automatically.';}
+ button.textContent=defaultText;button.disabled=false;
+ form.addEventListener('submit',async function(event){
+   event.preventDefault();
+   if(!form.reportValidity())return;
+   if(!live){status.textContent='Preview validation successful. No information has been sent or saved by this page.';return;}
+   button.disabled=true;button.textContent='Submitting…';status.textContent='Sending application…';
+   try{
+     const response=await fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+     if(!response.ok)throw new Error('Submission rejected');
+     form.reset();status.textContent='APPLICATION RECEIVED. Your case is now in the hands of the admissions office. Submission does not guarantee an invitation.';
+   }catch(error){status.textContent='Your application could not be delivered. Your answers have been kept on this page. Please try again.';}
+   finally{button.disabled=false;button.textContent=defaultText;}
+ });
+})();
+</script>
+</body>
+</html>

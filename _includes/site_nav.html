@@ -12,6 +12,7 @@
       <a href="{{ '/ledger.html' | relative_url }}"{% if on_insider_page %} class="active"{% endif %}>AAA Insider</a>
       <button id="site-history-toggle" class="history-toggle{% if on_history_page %} active{% endif %}" type="button" aria-controls="site-history-subnav" aria-expanded="{% if on_history_page %}true{% else %}false{% endif %}">History<span class="history-chevron" aria-hidden="true"></span></button>
       <a href="{{ '/rules.html' | relative_url }}"{% if nav_filename == 'rules.html' %} class="active" aria-current="page"{% endif %}>Rules</a>
+      <a href="{{ '/apply.html' | relative_url }}"{% if nav_filename == 'apply.html' %} class="active" aria-current="page"{% endif %}>Apply</a>
       <a href="{{ '/journal.html' | relative_url }}"{% if nav_filename == 'journal.html' %} class="active" aria-current="page"{% endif %}>Journal</a>
     </div>
   </div>
